@@ -1,7 +1,11 @@
 import * as React from "react";
 import { Option, Spacer } from "superdesk-ui-framework/react";
 import { FormSelect } from "../../../components";
-import { TRANSLATION_LANGUAGES, TRANSLATION_TYPES } from "../../../constants";
+import {
+  TRANSLATION_LANGUAGES_FROM,
+  TRANSLATION_LANGUAGES_TO,
+  TRANSLATION_TYPES,
+} from "../../../constants";
 import { superdesk } from "../../../superdesk";
 import { getObjectEntries } from "../../../utilities";
 import { TranslationForm } from "../helpers";
@@ -31,7 +35,7 @@ export const TranslationSettings = () => {
         name="translateFrom"
         label={gettext("Translate From")}
       >
-        {getObjectEntries(TRANSLATION_LANGUAGES).map(([key, value]) => (
+        {getObjectEntries(TRANSLATION_LANGUAGES_FROM).map(([key, value]) => (
           <Option value={value.value} key={`translateFrom-${key}`}>
             {value.label}
           </Option>
@@ -41,7 +45,7 @@ export const TranslationSettings = () => {
         name="translateTo"
         label={gettext("Translate To")}
       >
-        {getObjectEntries(TRANSLATION_LANGUAGES).map(([key, value]) => (
+        {getObjectEntries(TRANSLATION_LANGUAGES_TO).map(([key, value]) => (
           <Option value={value.value} key={`translateTo-${key}`}>
             {value.label}
           </Option>

@@ -13,13 +13,24 @@ const TRANSLATION_TYPES = {
   deepl: "DeepL",
 } as const;
 
-const TRANSLATION_LANGUAGES = {
+const TRANSLATION_LANGUAGES_FROM = {
   en: {
     value: "en",
     label: gettext("English"),
   },
   fr: {
     value: "fr",
+    label: gettext("French"),
+  },
+} as const;
+
+const TRANSLATION_LANGUAGES_TO = {
+  en: {
+    value: "en",
+    label: gettext("English"),
+  },
+  fr: {
+    value: "fr-ca",
     label: gettext("French"),
   },
 } as const;
@@ -67,10 +78,11 @@ const TRANSLATION_LANGUAGES_CODES_MAP = {
 export {
   FORM_ID,
   SUBMITTER_ID,
-  TRANSLATION_LANGUAGES,
   TRANSLATION_LANGUAGES_CODES_MAP,
+  TRANSLATION_LANGUAGES_FROM,
+  TRANSLATION_LANGUAGES_TO,
   TRANSLATION_TYPES,
   TRANSLATION_VERSIONS,
-  WRITEABLE_TRANSLATION_VERSIONS,
   WIDGET_ID,
+  WRITEABLE_TRANSLATION_VERSIONS,
 };
