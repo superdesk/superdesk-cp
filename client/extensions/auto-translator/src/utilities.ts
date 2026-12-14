@@ -35,7 +35,11 @@ const stripLinkTags = (html: string) => {
   return doc.body.innerHTML;
 };
 
+const getBaseLanguage = (code: string | null | undefined): string =>
+  code ? code.split("-")[0].toLowerCase() : "";
+
 export {
+  getBaseLanguage,
   getObjectEntries,
   getObjectKeys,
   getObjectValues,

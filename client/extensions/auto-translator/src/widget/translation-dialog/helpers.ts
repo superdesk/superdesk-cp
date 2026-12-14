@@ -2,6 +2,8 @@ import { FormikConfig, FormikContextType, FormikErrors } from "formik";
 import { IArticle, ISuperdesk } from "superdesk-api";
 import {
   TRANSLATION_LANGUAGES_CODES_MAP,
+  TRANSLATION_LANGUAGES_FROM,
+  TRANSLATION_LANGUAGES_TO,
   TRANSLATION_VERSIONS,
 } from "../../constants";
 import { RecursiveKeyOf } from "../../formik-utilties";
@@ -35,8 +37,8 @@ type TranslationEntry = Record<
 type TranslationForm = {
   writethru: string;
   translationType: TranslationType;
-  translateFrom: ValueOf<typeof TRANSLATION_LANGUAGES_CODES_MAP>;
-  translateTo: ValueOf<typeof TRANSLATION_LANGUAGES_CODES_MAP>;
+  translateFrom: ValueOf<typeof TRANSLATION_LANGUAGES_FROM>["value"];
+  translateTo: ValueOf<typeof TRANSLATION_LANGUAGES_TO>["value"];
   translations: Record<string, TranslationEntry & { label: string }>;
   glossary?: string;
   style?: string;
@@ -297,8 +299,8 @@ const getTranslationFormInitialValues = () =>
   ({
     writethru: "current",
     translationType: "deepl",
-    translateFrom: TRANSLATION_LANGUAGES_CODES_MAP.en,
-    translateTo: TRANSLATION_LANGUAGES_CODES_MAP.fr,
+    translateFrom: TRANSLATION_LANGUAGES_FROM.en.value,
+    translateTo: TRANSLATION_LANGUAGES_TO.fr.value,
     translations: {
       current: {
         original: {
@@ -410,14 +412,16 @@ const getTranslationFormValues = (
       typeof article.language === "string"
         ? article.language.toLowerCase()
         : undefined,
-    translateTo =
-      articleLanguage && isLanguageCode(articleLanguage)
-        ? TRANSLATION_LANGUAGES_CODES_MAP[articleLanguage]
-        : TRANSLATION_LANGUAGES_CODES_MAP.en,
-    translateFrom =
-      translateTo === TRANSLATION_LANGUAGES_CODES_MAP.en
-        ? TRANSLATION_LANGUAGES_CODES_MAP.fr
-        : TRANSLATION_LANGUAGES_CODES_MAP.en;
+    isFrench =
+      !!articleLanguage &&
+      isLanguageCode(articleLanguage) &&
+      TRANSLATION_LANGUAGES_CODES_MAP[articleLanguage] === "fr",
+    translateFrom: TranslationForm["translateFrom"] = isFrench
+      ? TRANSLATION_LANGUAGES_FROM.en.value
+      : TRANSLATION_LANGUAGES_FROM.fr.value,
+    translateTo: TranslationForm["translateTo"] = isFrench
+      ? TRANSLATION_LANGUAGES_TO.fr.value
+      : TRANSLATION_LANGUAGES_TO.en.value;
 
   return {
     writethru: getObjectKeys(translations)[0],
