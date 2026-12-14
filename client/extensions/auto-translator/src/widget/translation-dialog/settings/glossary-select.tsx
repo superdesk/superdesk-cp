@@ -4,6 +4,7 @@ import { Option } from "superdesk-ui-framework/react";
 import { ErrorDialog, FormSelect } from "../../../components";
 import { typedSetFieldValue } from "../../../formik-utilties";
 import { superdesk } from "../../../superdesk";
+import { getBaseLanguage } from "../../../utilities";
 import { TranslationForm } from "../helpers";
 
 type Dictionary = {
@@ -31,8 +32,9 @@ export const GlossarySelect = () => {
       glossaries.filter(({ dictionaries }) =>
         dictionaries.some(
           ({ source_lang, target_lang }) =>
-            source_lang === values.translateFrom &&
-            target_lang === values.translateTo
+            getBaseLanguage(source_lang) ===
+              getBaseLanguage(values.translateFrom) &&
+            getBaseLanguage(target_lang) === getBaseLanguage(values.translateTo)
         )
       ),
     [glossaries, values.translateFrom, values.translateTo]
