@@ -30,7 +30,7 @@ const TRANSLATION_LANGUAGES_TO = {
     label: gettext("English"),
   },
   fr: {
-    value: "fr-ca",
+    value: "fr-CA",
     label: gettext("French"),
   },
 } as const;
