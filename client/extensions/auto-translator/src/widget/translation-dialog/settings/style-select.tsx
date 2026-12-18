@@ -4,6 +4,7 @@ import { Option } from "superdesk-ui-framework/react";
 import { ErrorDialog, FormSelect } from "../../../components";
 import { typedSetFieldValue } from "../../../formik-utilties";
 import { superdesk } from "../../../superdesk";
+import { getBaseLanguage } from "../../../utilities";
 import { TranslationForm } from "../helpers";
 
 type Style = {
@@ -22,7 +23,11 @@ export const StyleSelect = () => {
     typedSetFieldValue<TranslationForm>(formikSetFieldValue);
   const [styles, setStyles] = React.useState<Array<Style>>([]);
   const filteredStyles = React.useMemo<Array<Style>>(
-    () => styles.filter(({ language }) => language === values.translateTo),
+    () =>
+      styles.filter(
+        ({ language }) =>
+          getBaseLanguage(language) === getBaseLanguage(values.translateTo)
+      ),
     [styles, values.translateTo]
   );
 
